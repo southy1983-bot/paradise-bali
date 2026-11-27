@@ -1,0 +1,11 @@
+{
+  // Cloudflare settings for the Paradise Bali website + sign-up form.
+  "name": "paradise-bali",
+  "main": "worker.js",
+  "compatibility_date": "2025-01-01",
+  "assets": { "directory": "./", "binding": "ASSETS", "run_worker_first": ["/api/*", "/staff", "/staff/*"] },
+  "kv_namespaces": [ { "binding": "SIGNUPS", "id": "PASTE_YOUR_KV_ID_HERE" } ],
+  // Optional settings (not secret). The secrets (RESEND_API_KEY, XENDIT_SECRET_KEY, XENDIT_CALLBACK_TOKEN, STAFF_PASSWORD) are added in Cloudflare, never in this file.
+  "vars": { "STAFF_EMAIL": "admin@theparadisebali.com", "EMAIL_FROM": "Paradise Bali <bookings@YOURDOMAIN.com>" },
+  "r2_buckets": [ { "binding": "PHOTOS", "bucket_name": "paradise-bali-photos" } ]
+}
