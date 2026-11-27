@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Paradise Bali Gym &amp; Wellness</title>
+<meta name="description" content="Gym, classes, Muay Thai, pilates, wellness centre, meal prep and stays in Bali. Book online in a minute.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07140f; --panel:#0e2219; --panel2:#143124; --line:#24503a;
+  --lime:#c6ff2e; --cyan:#29d9ff; --pink:#ff3d9a; --cream:#f3efe3; --muted:#a9bfb1;
+  --head:'Barlow Condensed','Arial Narrow',Impact,sans-serif;
+  --body:'Nunito Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--cream);font:400 1.05rem/1.6 var(--body);padding-bottom:calc(70px + env(safe-area-inset-bottom,0px));
+  background-image:radial-gradient(60% 40% at 0% 0%,rgba(255,61,154,.16),transparent 70%),radial-gradient(50% 35% at 100% 18%,rgba(41,217,255,.12),transparent 70%)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:var(--head);font-style:italic;font-weight:800;line-height:1;letter-spacing:.01em}
+h1{font-size:clamp(3rem,13vw,6rem)}
+h2{font-size:clamp(2.2rem,8vw,3.4rem);margin-bottom:.4rem}
+h3{font-size:1.6rem}
+p{max-width:62ch}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+section{padding:56px 0}
+.lead{color:var(--muted);margin-bottom:26px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:800;text-decoration:none;border:2px solid var(--lime);background:var(--lime);color:#07140f}
+.btn.ghost{background:transparent;color:var(--lime)}
+.btn.small{min-height:40px;padding:0 18px;font-size:.95rem}
+
+/* top bar */
+header{position:sticky;top:0;z-index:20;background:rgba(7,20,15,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:var(--head);font-style:italic;font-weight:800;font-size:1.5rem;text-decoration:none}
+.logo span{color:var(--lime)}
+nav.top{display:none;gap:22px}
+nav.top a{text-decoration:none;font-weight:600;color:var(--muted)}
+nav.top a:hover{color:var(--lime)}
+@media(min-width:820px){nav.top{display:flex}}
+
+/* hero */
+.hero{padding:44px 0 28px}
+.hero p{font-size:1.2rem;margin:14px 0 22px}
+.hero h1 em{color:var(--lime);font-style:inherit}
+.hours{display:inline-block;margin-top:18px;color:var(--muted);font-size:.95rem}
+.hours b{color:var(--cyan)}
+
+/* quick-pick tiles */
+.pick{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:30px}
+@media(min-width:720px){.pick{grid-template-columns:repeat(4,1fr)}}
+.tile{display:flex;flex-direction:column;justify-content:flex-end;min-height:120px;padding:16px;border-radius:18px;background:var(--panel);border:2px solid var(--c,var(--lime));text-decoration:none;box-shadow:0 0 22px -8px var(--c,var(--lime))}
+.tile strong{font-family:var(--head);font-style:italic;font-size:1.5rem;line-height:1.05}
+.tile span{color:var(--muted);font-size:.9rem}
+
+/* cards */
+.grid{display:grid;gap:16px}
+@media(min-width:720px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}
+.card p{color:var(--muted);font-size:.98rem;margin-top:6px}
+.price{font-family:var(--head);font-style:italic;font-weight:800;font-size:1.8rem;color:var(--lime);margin-top:10px}
+.price small{font:600 .85rem var(--body);color:var(--muted)}
+.tag{display:inline-block;font-size:.8rem;font-weight:800;padding:3px 12px;border-radius:999px;background:var(--pink);color:#fff;margin-bottom:10px}
+.feature{border-color:var(--lime);box-shadow:0 0 28px -10px var(--lime)}
+
+/* class timetable */
+.tt{width:100%;border-collapse:collapse;min-width:560px}
+.tt th,.tt td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line)}
+.tt th{font-family:var(--head);font-style:italic;font-size:1.2rem;color:var(--cyan)}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:18px;background:var(--panel)}
+.note{color:var(--muted);font-size:.9rem;margin-top:10px}
+
+/* coaches */
+.coach{text-align:left}
+.av{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:800 1.6rem var(--head);font-style:italic;background:var(--panel2);border:2px solid var(--c,var(--cyan));margin-bottom:12px}
+
+/* bands */
+.band{background:var(--panel);border-block:1px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+
+/* footer */
+footer{padding:40px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
+footer h3{color:var(--cream);margin-bottom:6px}
+
+/* mobile bottom bar */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(7,20,15,.96);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.dock a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:62px;font-size:.78rem;font-weight:800;text-decoration:none;color:var(--muted)}
+.dock a.go{background:var(--lime);color:#07140f}
+.dock b{font-size:1.25rem;line-height:1.1}
+@media(min-width:820px){.dock{display:none}body{padding-bottom:0}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top">Paradise <span>Bali</span></a>
+    <nav class="top" aria-label="Main">
+      <a href="#classes">Classes</a>
+      <a href="#memberships">Memberships</a>
+      <a href="#coaches">Coaches</a>
+      <a href="#food">Food &amp; shop</a>
+      <a href="#stay">Stay</a>
+      <a href="#visit">Visit us</a>
+    </nav>
+    <a class="btn small" href="#book">Book now</a>
+  </div>
+</header>
+
+<main id="top">
+<div class="wrap hero">
+  <h1>Train. Recover. <em>Refuel.</em></h1>
+  <p>Gym, classes, Muay Thai, pilates, a wellness centre and meal prep, all under one roof in Bali. Walk in, or book in a minute.</p>
+  <a class="btn" href="#book">Book a visit</a>
+  <a class="btn ghost" href="#memberships">See memberships</a>
+  <div class="hours">Open daily <b data-site="hours"></b></div>
+
+  <div class="pick" aria-label="What are you here for?">
+    <a class="tile" style="--c:var(--lime)" href="#classes"><strong>Join a class</strong><span>CrossFit, HIIT, Muay Thai, pilates</span></a>
+    <a class="tile" style="--c:var(--cyan)" href="#memberships"><strong>Get a membership</strong><span>Weekly to yearly plans</span></a>
+    <a class="tile" style="--c:var(--pink)" href="#coaches"><strong>Find a coach</strong><span>Personal training</span></a>
+    <a class="tile" style="--c:var(--lime)" href="#food"><strong>Order meals</strong><span>Prepped, healthy, ready</span></a>
+  </div>
+</div>
+
+<section id="classes">
+  <div class="wrap">
+    <h2>Classes</h2>
+    <p class="lead">All levels welcome. No contract, and you can drop in any time.</p>
+    <div class="grid g3">
+      <div class="card"><h3>CrossFit &amp; HIIT</h3><p>Coached group sessions: CrossFit, HIIT, HYROX and more. Scaled to you.</p></div>
+      <div class="card"><h3>Muay Thai</h3><p>Beginner friendly. Learn technique, build fitness, meet people.</p><div class="price"><span data-site="muayThaiDropIn"></span> <small>drop-in</small></div></div>
+      <div class="card"><h3>Pilates</h3><p>Reformer and mat sessions, morning to afternoon, Monday to Saturday.</p></div>
+    </div>
+    <h3 style="margin:30px 0 12px">Weekly timetable</h3>
+    <div class="scroll"><table class="tt" id="tt"></table></div>
+    <p class="note">Times can change. Message us if you are unsure.</p>
+    <div class="grid g3" id="classinfo" style="margin-top:26px;align-items:start"></div>
+    <div class="row"><a class="btn" href="#book">Book a class</a></div>
+  </div>
+</section>
+
+<section id="memberships" class="band">
+  <div class="wrap">
+    <h2>Memberships</h2>
+    <p class="lead">Pick the level that fits. Every plan includes 10% off food and drinks.</p>
+    <div class="grid g4" id="plans"></div>
+    <div class="grid g2" id="combos" style="margin-top:16px"></div>
+    <p class="note">Just visiting? Day passes and drop-in classes are available at reception.</p>
+    <div class="row"><a class="btn" href="#book">Join today</a></div>
+  </div>
+</section>
+
+<section id="wellness">
+  <div class="wrap">
+    <h2>Wellness centre</h2>
+    <p class="lead">Recover, recharge, reset. Ice bath, hot plunge, wet sauna and a plunge pool on Level 3.</p>
+    <div class="grid g2">
+      <div class="card"><h3>Day pass</h3><p>Use the whole wellness centre for the day.</p><div class="price" data-site="wellnessDayPass"></div></div>
+      <div class="card"><h3>Compression boots &amp; body scan</h3><p>Speed up recovery, then track your progress with an InBody scan.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="coaches" class="band">
+  <div class="wrap">
+    <h2>Meet your coaches</h2>
+    <p class="lead">Personal training, group programmes and bootcamps. Not sure who to pick? Ask at reception.</p>
+    <div class="grid g3" id="coachlist"></div>
+    <div class="row"><a class="btn" href="#book">Book a coach</a></div>
+  </div>
+</section>
+
+<section id="food">
+  <div class="wrap">
+    <h2>Food &amp; shop</h2>
+    <p class="lead">Fuel up on the way out.</p>
+    <div class="grid g3">
+      <div class="card"><h3>Meal prep</h3><p>Fresh, high-protein meals. Choose a deal of 5, 10, 15 or 20, or build your own.</p></div>
+      <div class="card"><h3>Supplements</h3><p>Protein, creatine, BCAAs and pre-workout.</p></div>
+      <div class="card"><h3>Merch</h3><p>Paradise tees, jerseys and training gear.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="stay" class="band">
+  <div class="wrap">
+    <h2>Stay with us</h2>
+    <p class="lead">Train hard, then switch off. Two places to stay, plus bikes and scooters to explore Sanur.</p>
+    <div class="grid g3">
+      <div class="card"><h3>Casa de Sassy</h3><p>Private studios with a shared pool and a relaxed Bali feel.</p></div>
+      <div class="card"><h3>Southy Ocean House</h3><p>Ocean views, rooftop yoga and a weekend escape in East Bali.</p></div>
+      <div class="card"><h3>Bike &amp; scooter hire</h3><p>Bicycles, electric bikes and scooters, hired by the day.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="book">
+  <div class="wrap">
+    <h2>Ready to start?</h2>
+    <p class="lead">Message us and we will sort your class, pass or coach.</p>
+    <div class="row">
+      <a class="btn" data-href="whatsapp" href="#book">Message on WhatsApp</a>
+      <a class="btn ghost" data-href="email" href="#book">Send an email</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="visit">
+  <div class="wrap grid g3">
+    <div><h3>Visit us</h3><p data-site="address"></p></div>
+    <div><h3>Opening hours</h3><p>Every day<br><span data-site="hours"></span></p></div>
+    <div><h3>Follow</h3><p><a data-href="instagram" href="#">Instagram</a> · <a data-href="facebook" href="#">Facebook</a></p></div>
+  </div>
+</footer>
+
+<nav class="dock" aria-label="Quick links">
+  <a href="#classes"><b aria-hidden="true">🏋️</b>Classes</a>
+  <a href="#memberships"><b aria-hidden="true">🎟️</b>Plans</a>
+  <a href="#coaches"><b aria-hidden="true">💪</b>Coaches</a>
+  <a class="go" href="#book"><b aria-hidden="true">📲</b>Book</a>
+</nav>
+
+<script src="content.js"></script>
+<script>
+(function(){
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+  document.querySelectorAll('[data-site]').forEach(function(n){n.textContent=SITE[n.dataset.site]});
+  document.querySelectorAll('[data-href]').forEach(function(n){var v=SITE[n.dataset.href];n.href=n.dataset.href==='email'?'mailto:'+v:v});
+  var tt=document.getElementById('tt'),r=el('tr');r.appendChild(el('th','','Time'));
+  SITE.days.forEach(function(d){r.appendChild(el('th','',d))});tt.appendChild(r);
+  SITE.timetable.forEach(function(row){var tr=el('tr');tr.appendChild(el('td','',row.time));
+    row.classes.forEach(function(c){tr.appendChild(el('td','',c==='-'?'\u2014':c))});tt.appendChild(tr)});
+  var pl=document.getElementById('plans');
+  SITE.plans.forEach(function(p){var c=el('div','card'+(p.popular?' feature':''));
+    if(p.popular)c.appendChild(el('span','tag','Most popular'));
+    c.appendChild(el('h3','',p.name));c.appendChild(el('p','',p.desc));
+    var pr=el('div','price',p.price+' ');pr.appendChild(el('small','',p.per));c.appendChild(pr);pl.appendChild(c)});
+  var cl=document.getElementById('coachlist'),cols=['--lime','--pink','--cyan'];
+  SITE.coaches.forEach(function(p,i){var c=el('div','card coach');
+    var a=el('div','av');a.style.setProperty('--c','var('+cols[i%3]+')');
+    if(p.photo){var im=el('img');im.src=p.photo;im.alt=p.name;im.style.cssText='width:100%;height:100%;object-fit:cover;border-radius:50%';a.appendChild(im)}else{a.textContent=p.name.charAt(0)}
+    c.appendChild(a);c.appendChild(el('h3','',p.name));c.appendChild(el('p','',p.role));cl.appendChild(c)});
+  function lists(id,data){var box=document.getElementById(id);
+    data.forEach(function(d){var c=el('div','card');c.appendChild(el('h3','',d.title));
+      if(d.note)c.appendChild(el('p','',d.note));
+      var ul=el('div');ul.style.marginTop='12px';
+      d.items.forEach(function(it){var r=el('div');r.style.cssText='display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line)';
+        r.appendChild(el('span','',it[0]));var v=el('b','',it[1]);v.style.color='var(--lime)';v.style.textAlign='right';r.appendChild(v);ul.appendChild(r)});
+      c.appendChild(ul);box.appendChild(c)})}
+  lists('classinfo',SITE.classInfo);lists('combos',SITE.combos);
+})();
+</script>
+</body>
+</html>
